@@ -105,3 +105,11 @@ dirname = "03"
 [2025.tasks.04]
 lang = "python"
 dirname = "04"
+
+[2026]
+dirname = "2026"
+
+[2026.tasks]
+[2026.tasks.01]
+lang = "java"
+dirname = "01"
