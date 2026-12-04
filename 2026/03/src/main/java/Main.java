@@ -24,7 +24,46 @@ public class Main {
     }
 
     public static int partTwo(ArrayList<String> input) {
-        return -1;
+        int squaresCount = 0;
+
+        Grid grid = new Grid(input);
+
+        ArrayList<Vector2> points = new ArrayList<>();
+
+        for (int y = 0; y < grid.getHeight(); y++) {
+            for (int x = 0; x < grid.getWidth(); x++) {
+                if (grid.get(x, y) == '#') {
+                    points.add(new Vector2(x, y));
+                }
+            }
+        }
+
+        ArrayList<Vector2[]> sides = new ArrayList<>();
+
+        for (int i = 0; i < points.size(); i++) {
+            for (int j = i + 1; j < points.size(); j++) {
+                Vector2[] pair = { points.get(i), points.get(j) };
+                sides.add(pair);
+            }
+        }
+
+        for (Vector2[] side : sides) {
+            Vector2 a = side[0];
+            Vector2 b = side[1];
+
+            int dx = b.getX() - a.getX();
+            int dy = b.getY() - a.getY();
+
+            if (grid.charAtEquals(a.add(dy, -dx), '#') && grid.charAtEquals(b.add(dy, -dx), '#')) {
+                squaresCount++;
+            }
+
+            if (grid.charAtEquals(a.add(-dy, dx), '#') && grid.charAtEquals(b.add(-dy, dx), '#')) {
+                squaresCount++;
+            }
+        }
+
+        return squaresCount / 4;
     }
 
     public static void main() {

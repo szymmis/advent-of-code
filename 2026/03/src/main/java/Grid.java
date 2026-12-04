@@ -23,8 +23,36 @@ public class Grid {
         return this.grid[y][x];
     }
 
-    public char set(int x, int y, char c) {
-        return this.grid[y][x] = c;
+    public char get(Vector2 pos) {
+        return this.get(pos.getY(), pos.getX());
+    }
+
+    public void set(int x, int y, char c) {
+        this.grid[y][x] = c;
+    }
+
+    public void set(Vector2 pos, char c) {
+        this.set(pos.getX(), pos.getY(), c);
+    }
+
+    public boolean inBounds(int x, int y) {
+        return x >= 0 && x < this.getWidth() && y >= 0 && y < this.getHeight();
+    }
+
+    public boolean inBounds(Vector2 pos) {
+        return this.inBounds(pos.getX(), pos.getY());
+    }
+
+    public boolean charAtEquals(int x, int y, char c) {
+        if (!this.inBounds(x, y)) {
+            return false;
+        }
+
+        return this.get(x, y) == c;
+    }
+
+    public boolean charAtEquals(Vector2 pos, char c) {
+        return this.charAtEquals(pos.getX(), pos.getY(), c);
     }
 
     public int getWidth() {

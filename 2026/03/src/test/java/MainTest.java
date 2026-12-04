@@ -30,6 +30,13 @@ public class MainTest {
 
     @Test
     public void testPartTwo() {
+        assertEquals(1, Main.partTwo(new ArrayList<>(List.of("""
+.#...
+....#
+.....
+#....
+...#.""".split("\n")))));
+        
         assertEquals(5, Main.partTwo(new ArrayList<>(List.of("""
 #.###
 .##.#
